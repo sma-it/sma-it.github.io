@@ -315,7 +315,7 @@ public class Program
 ```
 <div class="note oefening">
 <p>Maak volgende oefeningen:</p>
-<ul style="color: black">
+<ul style="color: white">
 <li>Maak de BookWidget `01 Oefening classes` die je op Smartschool vindt.</li>
 <li>Open het project <a href="https://github.com/sma-it/oefening-classes-1" target="_blank">oefening-classes-1</a> en maak de overige oefeningen.</li>
 </ul>
