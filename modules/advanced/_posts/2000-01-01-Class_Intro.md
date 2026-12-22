@@ -74,7 +74,7 @@ public class Person
 ```
 <div class="note protip">
 <p>Stijlafspraken voor een class. Let op de positie van hoofdletters en het opvangen van spaties.</p>
-<ul>
+<ul style="color: white">
 <li>De naam van de class start met een hoofdletter. bv. Person</li>
 <li>De naam van een object start met een kleine letter. bv. person</li>
 <li>De naam van een property start met een hoofdletter. Gebruik PascalCase voor het opvangen van spaties. bv. FirstName</li>
