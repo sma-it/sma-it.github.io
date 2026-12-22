@@ -4,9 +4,9 @@ title: Classes
 <div class="header1" id="top" markdown = "1"># Classes
 </div>
 
-Een `class` is een verzameling van data en functies die conceptueel bij mekaar horen. In de vorige hoofdstukken maakte je al kennis met classes in C#. `Console` is bijvoorbeeld een class, maar ook `String` en `DateTime` zijn classes. En zelfs de `Main` functie in een programma maakt deel uit van een class.
+Een `class` is een verzameling van data en functies die conceptueel bij mekaar horen. In de vorige hoofdstukken maakte je al kennis met classes in C#. `Console` en `String` zijn bijvoorbeeld classes. En zelfs de `Main` functie in een programma maakt deel uit van een class.
 
-Neem bijvoorbeeld de class `DateTime`. Deze class heeft properties, zoals `Day`, `Minute`, `Year`, `DayOfWeek`, enzovoort. En daarnaast voorziet de class functies, zoals `AddDays()`, `CompareTo()` en `ToLocalTime()`. Als we zeggen dat deze functies en properties conceptueel bij mekaar horen, dan bedoelen we dat ze allemaal met het concept *tijd* te maken hebben. Die samenhang is heel belangrijk om een programma of een software library overzichtelijk te houden: als iets niet duidelijk verwant is, dan plaatsen we het niet in dezelfde class.
+Neem bijvoorbeeld de class `String`. Deze class heeft properties, zoals `Length`. En daarnaast voorziet de class methods (functies), zoals `Contains()`, `IndexOf()` en `Substring()`. Als we zeggen dat deze functies en properties conceptueel bij mekaar horen, dan bedoelen we dat ze allemaal met het concept *String* te maken hebben. Die samenhang is heel belangrijk om een programma of een software library overzichtelijk te houden: als iets niet duidelijk verwant is, dan plaatsen we het niet in dezelfde class.
 
 <div class="header2" markdown = "1">## Een class maken
 </div>
@@ -15,7 +15,7 @@ Bij het maken van een class zal je twee zaken aan de class toevoegen: properties
 
 ### Properties toevoegen aan een class
 
-Tot hiertoe gebruikte je af en toe bestaande classes. Nu leer je hoe je zelf nieuwe classes maakt. Wanneer een programma groter wordt, dan is het bijna onmogelijk om het overzicht te bewaren zonder je eigen code in classes te plaatsen. Wanneer je bijvoorbeeld gegevens over personen moet verwerken in je programma, dan zou het logisch zijn dat je een class maakt waarin je gegevens over die persoon kan opslaan. De definitie van een class kan bijna overal, maar moet wel binnen een namespace zitten:
+Tot hiertoe gebruikte je af en toe bestaande classes. Nu leer je hoe je zelf nieuwe classes maakt. Wanneer een programma groter wordt, dan is het bijna onmogelijk om het overzicht te bewaren zonder je eigen code in classes te plaatsen. Wanneer je bijvoorbeeld gegevens over personen moet verwerken in je programma, dan zou het logisch zijn dat je een class maakt waarin je gegevens over die persoon kan opslaan. De definitie van een class kan bijna overal, maar het is een goede gewoonte om ze binnen een namespace te zetten:
 
 ```csharp
 namespace MijnProgramma 
@@ -30,7 +30,7 @@ namespace MijnProgramma
 <p>Je kan een class samen met andere data (bv. andere classes) in een bestand zetten. En bij oefeningen in deze cursus vragen we je dikwijls om dat te doen omdat dat eenvoudiger is om te verbeteren. Maar wanneer je aan een echt programma werkt dan zal je bijna altijd een bestand maken voor elke class, waarbij de bestandsnaam en de class naam dezelfde zijn.</p>
 </div>
 
-Met een lege class ben je natuurlijk niet veel. Als voorbeeld gaan we enkele properties toevoegen. Dit zijn de eigenschappen van een persoon die we willen onthouden. We starten met naam, voornaam en leeftijd. _(De namespace laten we vanaf nu achterwege om de voorbeelden kort te houden.)_
+Met een lege class ben je natuurlijk niet veel. Als voorbeeld gaan we enkele properties toevoegen. Dit zijn de eigenschappen van een persoon die we willen onthouden. We starten met naam, voornaam en geboortedatum. _(De namespace laten we vanaf nu achterwege om de voorbeelden kort te houden.)_
 
 ```csharp
 public class Person 
@@ -72,6 +72,16 @@ public class Person
     }
 }
 ```
+<div class="note protip">
+Stijlafspraken voor een class. Let op de positie van hoofdletters en het opvangen van spaties.
+<ul>
+<li>De naam van de class start met een hoofdletter. bv. Person</li>
+<li>De naam van een object start met een kleine letter. bv. person</li>
+<li>De naam van een property start met een hoofdletter. Gebruik PascalCase voor het opvangen van spaties. bv. FirstName</li>
+<li>De naam van een method (functie) start met een hoofdletter. Gebruik PascalCase voor het opvangen van een spatie. bv. BepaalPrijs()</li>
+<li>De naam van een locale variabele start met een kleine letter. Gebruik camelCase voor het opvangen van een spatie. bv. prijsZonderBtw</li>
+</ul> 
+</div>
 <div class="note waarschuwing">
 <p>Later zal je leren dat GUI (GUI=Graphical User Interface) functies, zoals deze Print()-functie, niet bij de class zelf horen. De GUI en de rest van je programma moeten steeds gescheiden worden. Maar omdat we nu enkel met de console werken, en om de oefeningen eenvoudig te houden, maken we hier voorlopig een uitzondering.</p>
 </div>
@@ -84,18 +94,14 @@ Eens je de code voor de class geschreven hebt, kan je deze gebruiken. Je kan obj
 
 ### Een object van een class maken
 
-Wanneer je een class maakt, dan vertel je de compiler hoe een object eruit ziet. Je maakt eigenlijk een definitie, of een blueprint. Maar om de class te gebruiken zal je een _instance_, of een `object`, moeten maken van de class. Je kent dit principe al, want ook `DateTime` verwacht dat je een object maakt:
-
-```csharp
-DateTime date = new DateTime();
-```
+Wanneer je een class maakt, dan vertel je de compiler hoe een object eruit ziet. Je maakt eigenlijk een definitie, of een blueprint, die je niet letterlijk in je code zal gebruiken. Om de class te gebruiken zal je een _instance_, of een `object`, moeten maken van de class. 
 
 Van de class `Person` maken we op dezelfde manier een object:
 
 ```csharp
 Person persoon = new Person();  
 ```
-In dit voorbeeld is Person het gegevenstype (de class) en persoon de naam van het object dat gemaakt wordt. Het object persoon heeft een Name, een FirstName en een Age. De functie Print() kan op het object toegepast worden.
+In dit voorbeeld is Person het gegevenstype (de class) en persoon de naam van het object dat gemaakt wordt. Het object persoon heeft een Name, een FirstName en een BirthDate. De functie Print() kan op het object toegepast worden.
 
 Je kan op allerlei plaatsen in je programma op deze manier objecten maken: in andere classes en in de functie Main().
 
@@ -103,7 +109,7 @@ Je kan op allerlei plaatsen in je programma op deze manier objecten maken: in an
 
 Eens we een object hebben, kunnen we de properties van dat object aanpassen. Hieronder vind je een voorbeeld van een functie Main die gebruik maakt van de class Person die in de voorbeelden hierboven uitgewerkt werd.
 In de Main-functie gebeurt het volgende:
-* Er worden twee objecten van de class Person gemaakt. Deze objecten hebben de namen person1 en person2. Beide objecten hebben een eigen Name, een eigen FirstName en een eigen Age.
+* Er worden twee objecten van de class Person gemaakt. Deze objecten hebben de namen person1 en person2. Beide objecten hebben een eigen Name, een eigen FirstName en een eigen BirthDate.
 * Beide objecten worden afzonderlijk geïnitialiseerd. Dit gebeurt door van elk object elke property apart een waarde te geven. De properties van een object kan je aanspreken met de syntax `objectNaam.propertyNaam`. We merken hierbij dadelijk op dat je in volgende voorbeelden zal zien dat je deze manier van initialiseren zal vervangen door een initialisatie d.m.v. een functie.
 * Beide objecten worden op het scherm getoond door op elk object de functie Print() toe te passen. Let op de syntax, je past een functie als volgt op een object toe: `objectNaam.FunctieNaam()`.
 
@@ -189,7 +195,7 @@ public class Point
     // X wordt geïnitialiseerd op de X-property van het 
     // object other dat als functieargument
     // meegegeven wordt. Y wordt geïnitialiseerd op de 
-    // Y-property van dit object.
+    // Y-property van het object other.
     public void Set(Point other)
     {
         X = other.X;
@@ -199,7 +205,7 @@ public class Point
     /* Einde Set-functies. */
 
     /* Hieronder vind je andere functies die tot de class behoren.
-     * Zo zijn er functies die de properties wijzigingen en functies 
+     * Zo zijn er functies die de properties wijzigen en functies 
      * die andere functionaliteiten hebben.
      */
 
@@ -308,7 +314,11 @@ public class Program
 
 ```
 <div class="note oefening">
-<p>Open het project <a href="https://github.com/sma-it/oefening-classes-1" target="_blank">oefening-classes-1</a> en maak de overige oefeningen.</p>
+<p>Maak volgende oefeningen:</p>
+<ul>
+<li>Maak de BookWidget `01 Oefening classes` die je op Smartschool vindt.</li>
+<li>Open het project <a href="https://github.com/sma-it/oefening-classes-1" target="_blank">oefening-classes-1</a> en maak de overige oefeningen.</li>
+</ul>
 </div>
 
 <div class="toTop"><a href="#top">Omhoog</a></div>
