@@ -75,8 +75,9 @@ public class Person
 <div class="note protip">
 <p>Stijlafspraken voor een class. Let op de positie van hoofdletters en het opvangen van spaties.</p>
 <ul style="color: white">
-<li>De naam van de class start met een hoofdletter. bv. Person</li>
-<li>De naam van een object start met een kleine letter. bv. person</li>
+<li>De naam van de class start met een hoofdletter. Gebruik PascalCase voor het opvangen van spaties. bv. Person / OnlineBestelling</li>
+<li>De naam van de class staat in het enkelvoud. bv. Person en niet Persons</li>
+<li>De naam van een object start met een kleine letter. Gebruik CamelCase voor het opvangen van spaties. bv. person / eersteSpeler / mijnBoek</li>
 <li>De naam van een property start met een hoofdletter. Gebruik PascalCase voor het opvangen van spaties. bv. FirstName</li>
 <li>De naam van een method (functie) start met een hoofdletter. Gebruik PascalCase voor het opvangen van een spatie. bv. BepaalPrijs()</li>
 <li>De naam van een locale variabele start met een kleine letter. Gebruik camelCase voor het opvangen van een spatie. bv. prijsZonderBtw</li>
