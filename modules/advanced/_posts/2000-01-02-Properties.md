@@ -31,7 +31,7 @@ Voorbeeld: In onderstaande lijn code is `public` de access modifier.
 public string FirstName { get; set; }
 ```
 
-Een volledig lijst van deze access modifiers vind je onder volgende [link](https://msdn.microsoft.com/en-us/library/system.datetime(v=vs.110).aspx)
+Een volledig lijst van deze access modifiers vind je onder volgende [link](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/access-modifiers)
 
 Twee modifiers die veel gebruikt worden zijn `public` en `private`.
 
@@ -48,6 +48,78 @@ In andere programmeertalen is deze handige manier van werken vaak niet voorzien.
 </div>
 
 <div class="header2" markdown = "1">## Toegang van een property instellen via de accessors get en set
+</div>
+
+<div class="header2" markdown = "1">## get en set
+</div>
+
+Met een property kan je twee dingen doen:
+
+- **get**: de waarde **lezen**
+- **set**: de waarde **veranderen**
+
+```csharp
+speler.Levens = 100;                // set
+Console.WriteLine(speler.Levens);   // get
+```
+
+### Waarom zijn dat twee aparte zaken?
+
+Omdat niet iedereen alles mag veranderen. Kijk naar deze class:
+
+```csharp
+public class Speler
+{
+    public int Levens { get; set; }
+}
+```
+
+Iedereen mag `Levens` lezen én veranderen. Dan kan dit ook:
+
+```csharp
+speler.Levens = -50;   // Dat kan niet in ons spel!
+```
+
+### De oplossing: private set
+
+```csharp
+public class Speler
+{
+    public int Levens { get; private set; } = 100;
+
+    public void NeemSchade(int schade)
+    {
+        if (schade > 0)
+        {
+            Levens = Math.Max(0, Levens - schade);
+        }
+    }
+}
+```
+
+Nu mag iedereen `Levens` **lezen**, maar alleen de class `Speler` mag ze **veranderen**.
+
+```csharp
+Console.WriteLine(speler.Levens);   // mag
+speler.Levens = -50;                // fout: set is private
+speler.NeemSchade(30);              // mag
+```
+
+Wie de levens wil veranderen, moet dus langs `NeemSchade`. Daar staan de regels.
+
+### Samengevat
+
+| Je schrijft | Lezen | Veranderen |
+|---|---|---|
+| `{ get; set; }` | overal | overal |
+| `{ get; private set; }` | overal | alleen in de class |
+| `{ get; }` | overal | alleen bij het aanmaken van het object |
+
+<div class="note oefening">
+<p>Voeg een property <code>Score</code> toe die je overal kan lezen, maar alleen via een method <code>VerdienPunten</code> kan verhogen.</p>
+</div>
+
+<div class="header2" markdown = "1">## Oude versie: Toegang van een property instellen via de accessors get en set
 </div>
 
 De keywords `get`en `set` verwijzen naar de getters en setters die voor de property gemaakt worden. Getters en setters zijn methods met een heel specifieke functie: het uitlezen van de property (getter) of de property een waarde geven (setter). In sommige programmeertalen moet je deze getters en setters zelf schrijven. In C# worden ze automatisch gecreëerd door `get`en/of `set` aan de property toe te voegen. 
