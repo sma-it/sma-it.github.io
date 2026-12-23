@@ -77,7 +77,7 @@ public class Speler
 Iedereen mag `Levens` lezen én veranderen. Dan kan dit ook:
 
 ```csharp
-speler.Levens = -50;   // Dat kan niet in ons spel!
+speler.Levens = -50;   // Dit is niet de bedoeling in een game!
 ```
 
 ### De oplossing: private set
@@ -85,7 +85,7 @@ speler.Levens = -50;   // Dat kan niet in ons spel!
 ```csharp
 public class Speler
 {
-    public int Levens { get; private set; } = 100;
+    public int Levens { get; private set; } = 100; // Merk op: initialisatie op 100
 
     public void NeemSchade(int schade)
     {
@@ -109,132 +109,12 @@ Wie de levens wil veranderen, moet dus langs `NeemSchade`. Daar staan de regels.
 
 ### Samengevat
 
-| Je schrijft | Lezen | Veranderen |
-|---|---|---|
-| `{ get; set; }` | overal | overal |
-| `{ get; private set; }` | overal | alleen in de class |
-| `{ get; }` | overal | alleen bij het aanmaken van het object |
+| Je schrijft              | Lezen  | Veranderen                             |
+|--------------------------|--------|----------------------------------------|
+| `{ get; set; }`          | overal | overal                                 |
+| `{ get; private set; }`  | overal | alleen in de class                     |
+| `{ get; }`               | overal | alleen bij het aanmaken van het object |
 
-<div class="note oefening">
-<p>Voeg een property <code>Score</code> toe die je overal kan lezen, maar alleen via een method <code>VerdienPunten</code> kan verhogen.</p>
-</div>
-
-<div class="header2" markdown = "1">## Oude versie: Toegang van een property instellen via de accessors get en set
-</div>
-
-De keywords `get`en `set` verwijzen naar de getters en setters die voor de property gemaakt worden. Getters en setters zijn methods met een heel specifieke functie: het uitlezen van de property (getter) of de property een waarde geven (setter). In sommige programmeertalen moet je deze getters en setters zelf schrijven. In C# worden ze automatisch gecreëerd door `get`en/of `set` aan de property toe te voegen. 
-
-Voor properties zijn er volgende combinaties van toegankelijkheid mogelijk:
-- ReadWrite property: de waarde van de property kan gelezen en aangepast worden. Leestoegang geef je met `get`, schrijftoegang geef je met `set`. 
-- WriteOnly property: dit type property behandelen we niet omdat het enkel in specifieke situaties gebruikt wordt.
-- ReadOnly property: je kan de waarde van de property lezen. In dit geval gebruik je enkel `get`. 
-
-Hieronder bespreken we enkele voorbeelden van ReadWrite properties en ReadOnly properties.
-
-<div class="header3" markdown = "1">## Het gebruik van ReadWrite properties
-</div>
-
-Een ReadWrite property heeft beide accessors: `get`en `set`. Zoals we reeds aanhaalden kan er d.m.v. deze accessors ingesteld worden hoe deze property vanuit de buitenwereld (main, andere classes) aangesproken kan worden. Dit gebeurt als volgt: als er aan `get` of `set` het woord `private` toegevoegd wordt, dan wordt deze optie afgesloten voor de buitenwereld.
-
-Onderstaande voorbeelden maken dit duidelijk.
-
-### Voorbeeld 1: ReadWrite Properties - geen private bij de accessors get en set
-
-De class Person heeft twee ReadWrite properties en een functie Print() die deze properties op het scherm toont. Aangezien er geen private bij de accessors get en set staat worden deze verondersteld `public` te zijn en zijn de properties dus rechtstreeks toegankelijk vanuit Main en andere classes.
-
-```csharp
-public class Person 
-{
-    public string FirstName { get; set; }   //Geen private bij get of set.
-    public string LastName { get; set; }    //Geen private bij get of set.
-
-    public void Print()
-    {
-        Console.WriteLine("Voornaam: {0}", FirstName);
-        Console.WriteLine("Achternaam: {0}", LastName);
-    }
-}
-```
-
-In Main kunnen we de properties als volgt aanspreken en op het scherm tonen:
-
-```csharp
-public  static void Main()
-{
-    var person = new Person();   // Er wordt een nieuw object van de class person gemaakt.
-    person.FirstName = "Steve";  // Omdat er geen private bij set staat, kunnen we de 
-                                 // property rechtstreeks een waarde geven in Main.
-    person.LastName = "Jobs";    // Idem FirstName.
-
-    person.Print();              // De Print-functie toont de properties op het scherm.
-
-    Console.ReadKey();
-}
-
-```
-
-### Voorbeeld 2: ReadWrite Properties -  'private' bij de accessor set
-
-We willen vermijden dat de property LastName gewijzigd kan worden buiten de class. We kunnen niet zomaar het keyword `set` weg laten want dan wordt deze property ReadOnly en kan hij ook binnen de class Person zelf geen waarde meer krijgen. En natuurlijk moet het nog altijd mogelijk zijn om binnen de class zelf een property een waarde te geven, bijvoorbeeld d.m.v. een functie met een gepast argument.
-De manier om een property nog wel binnen zijn class zelf Writable te houden en daarbuiten ReadOnly te maken is het keyword `private` voor `set` toe te voegen.
-
-```csharp
-public class Person 
-{
-    public string FirstName { get; set; }
-    public string LastName { get; private set; } // LastName is 
-                                                 // nu ReadOnly 
-                                                 // voor de 
-                                                 // buitenwereld.
-
-    public void Print()
-    {
-        Console.WriteLine("Voornaam: {0}", FirstName);
-        Console.WriteLine("Achternaam: {0}", LastName);
-    }
-
-    // We voorzien een functie ChangeLastName die public is en 
-    // dus in Main opgeroepen kan worden.
-    // Deze functie behoort tot de class Person en heeft dus 
-    // wel toegang tot de property LastName.
-    // Via deze functie kunnen we LastName dus nog steeds vanuit 
-    // Main een waarde geven. Voor properties die we dus heel 
-    // gecontroleerd willen initialiseren, kunnen we 
-    // dus gebruik maken van ReadOnly access en kunnen we indien 
-    // nodig een functie voorzien die de property initialiseert.
-
-    public void ChangeLastName(string name)
-    {
-        LastName = name;
-    }
-}
-```
-
-In Main kunnen we de properties als volgt aanspreken en op het scherm tonen:
-
-```csharp
-static void Main(string[] args)
-{
-    var person = new Person();      // Er wordt een nieuw object van de
-                                    // class person gemaakt.
-    person.FirstName = "Steve";     // De ReadWrite property FirstName wordt 
-                                    // d.m.v. de setter geïnitialiseerd.
-    // person.LastName = "Jobs";    // Deze lijn code geeft nu een fout, 
-                                    // LastName is immers een ReadOnly property 
-                                    // geworden.
-
-    person.ChangeLastName("Jobs");  // De functie ChangeLastName heeft toegang
-                                    // tot de ReadOnly property omdat de functie 
-                                    // deel uitmaakt van de class Person.
-
-    person.Print();                 // De Print-functie toont de properties op 
-                                    // het scherm. Dit geeft geen foutmelding 
-                                    // omdat de print-functie in de
-                                    // Person class zit en daarom nog wel 
-                                    // toegang heeft tot de property LastName.
-    Console.ReadKey();
-}
-```
 
 <div class="header3" markdown = "1">## Het gebruik van ReadOnly properties
 </div>
