@@ -258,10 +258,6 @@ public class Rectangle
 <p>In grotere programma's houden we de weergave (bv. <code>Console.WriteLine</code>) best gescheiden van classes zoals <code>Person</code>. Zo kan je dezelfde class ook in een app met vensters of op een website gebruiken. Om de oefeningen eenvoudig te houden, gebruiken we voorlopig toch een <code>Print()</code>-functie.</p>
 </div>
 
-<div class="note oefening">
-<p>Open het project <a href="https://github.com/sma-it/oefening-classes-1" target="_blank">oefening-classes-1</a> via GitHub en maak oefening 1a en 1b.</p>
-</div>
-
 <div class="header2" markdown = "1">## 9 Een groter voorbeeld: class Point
 </div>
 
