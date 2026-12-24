@@ -1,324 +1,389 @@
 ---
-title: Classes
+title: Classes, fields en properties
 ---
-<div class="header1" id="top" markdown = "1"># Classes
+<div class="header1" id="top" markdown = "1"># Classes, fields en properties
 </div>
 
-Een `class` is een verzameling van data en functies die conceptueel bij mekaar horen. In de vorige hoofdstukken maakte je al kennis met classes in C#. `Console` en `String` zijn bijvoorbeeld classes. En zelfs de `Main` functie in een programma maakt deel uit van een class.
-
-Neem bijvoorbeeld de class `String`. Deze class heeft properties, zoals `Length`. En daarnaast voorziet de class methods (functies), zoals `Contains()`, `IndexOf()` en `Substring()`. Als we zeggen dat deze functies en properties conceptueel bij mekaar horen, dan bedoelen we dat ze allemaal met het concept *String* te maken hebben. Die samenhang is heel belangrijk om een programma of een software library overzichtelijk te houden: als iets niet duidelijk verwant is, dan plaatsen we het niet in dezelfde class.
-
-<div class="header2" markdown = "1">## Een class maken
+<div class="header2" markdown = "1">## 1. Wat is een class?
 </div>
 
-Bij het maken van een class zal je twee zaken aan de class toevoegen: properties en functies.
+Een `class` is een verzameling van gegevens en functies die conceptueel bij mekaar horen. Je gebruikte al classes, zoals `Console` en `String`. De class `String` heeft bijvoorbeeld de property `Length` en de methods (functies) `Contains()`, `IndexOf()` en `Substring()`. Ze hebben allemaal te maken met het concept *tekst*.
 
-### Properties toevoegen aan een class
+Die samenhang houdt een programma overzichtelijk: wat niet duidelijk verwant is, plaatsen we niet in dezelfde class. Een programma dat opgebouwd is uit zulke onderdelen noemen we **objectgeoriënteerd** (OOP).
 
-Tot hiertoe gebruikte je af en toe bestaande classes. Nu leer je hoe je zelf nieuwe classes maakt. Wanneer een programma groter wordt, dan is het bijna onmogelijk om het overzicht te bewaren zonder je eigen code in classes te plaatsen. Wanneer je bijvoorbeeld gegevens over personen moet verwerken in je programma, dan zou het logisch zijn dat je een class maakt waarin je gegevens over die persoon kan opslaan. De definitie van een class kan bijna overal, maar het is een goede gewoonte om ze binnen een namespace te zetten:
+<div class="header2" markdown = "1">## 2. Een class maken
+</div>
+
+Een class kan bijna overal staan, maar het is een goede gewoonte om ze binnen een namespace te zetten:
 
 ```csharp
-namespace MijnProgramma 
+namespace MijnProgramma
 {
-    public class Persoon
+    public class Speler
     {
         // hier komt de inhoud van je class
     }
 }
 ```
+
+_(De namespace laten we vanaf nu weg om de voorbeelden kort te houden.)_
+
 <div class="note protip">
-<p>Je kan een class samen met andere data (bv. andere classes) in een bestand zetten. En bij oefeningen in deze cursus vragen we je dikwijls om dat te doen omdat dat eenvoudiger is om te verbeteren. Maar wanneer je aan een echt programma werkt dan zal je bijna altijd een bestand maken voor elke class, waarbij de bestandsnaam en de class naam dezelfde zijn.</p>
+<p>Je kan meerdere classes in één bestand zetten. Bij oefeningen vragen we dat dikwijls, omdat dat eenvoudiger te verbeteren is. In een echt programma maak je bijna altijd één bestand per class, met dezelfde naam als de class.</p>
 </div>
 
-Met een lege class ben je natuurlijk niet veel. Als voorbeeld gaan we enkele properties toevoegen. Dit zijn de eigenschappen van een persoon die we willen onthouden. We starten met naam, voornaam en geboortedatum. _(De namespace laten we vanaf nu achterwege om de voorbeelden kort te houden.)_
+<div class="header2" markdown = "1">## 3. Fields
+</div>
+
+Een **field** is een variabele die in een class staat (en niet in een functie). Zo onthoudt een object zijn gegevens.
 
 ```csharp
-public class Person 
+public class Speler
 {
-    // Properties
-    public string Name { get; set; }
-    public string FirstName { get; set; }
-    public DateTime BirthDate { get; set; }
+    public string Naam;          // field
+    public int Levens = 100;     // field met een beginwaarde
 }
 ```
 
-Een property bestaat dus uit de volgende onderdelen:
-* **public:** Hiermee geef je aan dat de property publiek is. Deze instelling heeft te maken met hoe een property een waarde kan krijgen en geraadpleegd kan worden. Je leert hierover meer in het volgende hoofdstuk. 
-* **type:** Het type van de property, zoals int, float of string. Maar je zal later zien dat dit ook een andere class kan zijn.
-* **naam:** De naam van de property zal je later gebruiken om de waarde op te vragen, net zoals je dat bij een gewone variabele doet.
-* **{ get; set; }** Hier komen we in het volgende hoofdstuk over properties op terug. De vermelding van `get` EN `set` zorgt er voor dat je de waarde van de property kan opvragen EN wijzigen.
-
-<div class="note protip">
-<p>Visual Studio voorziet een handige shortcut voor het maken van properties. Typ `prop` en druk vervolgens twee maal op _tab_. De nodige code wordt automatisch aangevuld, en het woord `int` is geselecteerd. Typ nu het type en druk opnieuw twee maal op _tab_. Nu is de naam geselecteerd. Typ de naam en druk twee maal op enter. De cursor staat nu op de volgende regel, klaar voor de volgende property.</p>
+<div class="header2" markdown = "1">## 4. Objecten
 </div>
 
-### Functies in een class
+Een class is een **blauwdruk**. Om ze te gebruiken maak je een **object** (ook **instance** genoemd) met `new`. Elk object heeft zijn **eigen** gegevens.
 
-Een class kan naast properties ook functies bevatten. Deze functies kunnen gebruikt worden om acties op de objecten van de class uit te voeren. Als voorbeeld maken we een functie Print() die alle properties van een object van de class Person op het scherm toont.
+```csharp
+Speler speler1 = new Speler();
+speler1.Naam = "Mila";
+
+Speler speler2 = new Speler();
+speler2.Naam = "Noah";
+
+speler1.Levens = 70;
+
+Console.WriteLine(speler1.Levens);   // 70
+Console.WriteLine(speler2.Levens);   // 100
+```
+
+`Speler` is de class (het type), `speler1` is de naam van het object. Met `objectNaam.naam` spreek je een onderdeel van het object aan.
+
+<div class="header2" markdown = "1">## 5. public en private
+</div>
+
+Het woord vooraan is de **access modifier**. Het bepaalt wie iets mag gebruiken.
+
+| Access modifier | Wie mag eraan? |
+|-----------------|----------------|
+| `public`        | iedereen: de class zelf, `Main` en andere classes |
+| `private`       | alleen de class zelf |
+
+Iedereen mag een public field veranderen, ook op een manier die niet klopt:
+
+```csharp
+speler1.Levens = -50;   // Een speler met -50 levens?
+```
+
+Daarom maken we fields `private`.
+
+<div class="header2" markdown = "1">## 6. Functies in een class
+</div>
+
+Een class kan ook **functies** (methods) bevatten. Die voeren acties uit op een object. Een functie van de class kan aan de private fields.
+
+```csharp
+public class Speler
+{
+    private int _levens = 100;
+
+    public void NeemSchade(int schade)
+    {
+        if (schade > 0)
+        {
+            _levens = Math.Max(0, _levens - schade);
+        }
+    }
+}
+```
+
+```csharp
+Speler speler = new Speler();
+speler.NeemSchade(30);                // mag
+speler._levens = -50;                 // fout: _levens is private
+Console.WriteLine(speler._levens);    // fout: ook lezen mag niet
+```
+
+De levens zijn nu beschermd, maar we kunnen ze niet meer **lezen**. Dat lossen we op met een property.
+
+<div class="header2" markdown = "1">## 7. Properties
+</div>
+
+Een **property** is een toegangspoort tot een gegeven:
+
+- **get**: wat er gebeurt als je de waarde **leest**;
+- **set**: wat er gebeurt als je de waarde **verandert**.
+
+```csharp
+public class Speler
+{
+    private int _levens = 100;       // hier wordt de waarde bewaard
+
+    public int Levens                // hierlangs kan je eraan
+    {
+        get
+        {
+            return _levens;
+        }
+        set
+        {
+            if (value >= 0)
+            {
+                _levens = value;
+            }
+        }
+    }
+}
+```
+
+`value` is de waarde die je aan de property probeert te geven.
+
+```csharp
+Speler speler = new Speler();
+
+speler.Levens = 80;                  // set: value is 80
+speler.Levens = -50;                 // set: wordt geweigerd
+Console.WriteLine(speler.Levens);    // get: toont 80
+```
+
+### De korte schrijfwijze
+
+Heb je geen controle nodig, dan schrijf je een property korter. C# maakt dan zelf een verborgen private field aan.
+
+```csharp
+public string Naam { get; set; }
+```
+
+| Je schrijft             | Lezen  | Veranderen |
+|-------------------------|--------|------------|
+| `{ get; set; }`         | overal | overal |
+| `{ get; private set; }` | overal | alleen in de class |
+| `{ get; }`              | overal | alleen bij het aanmaken van het object |
+
+Deze tabel geldt voor een `public` property.
+
+```csharp
+public class Speler
+{
+    public string Naam { get; set; }
+    public int Levens { get; private set; } = 100;
+    public string Spel { get; } = "Dungeon";
+}
+```
+
+```csharp
+Speler speler = new Speler();
+
+speler.Naam = "Mila";                // mag
+Console.WriteLine(speler.Levens);    // mag: toont 100
+speler.Levens = 500;                 // fout: set is private
+speler.Spel = "Race";                // fout: er is geen set
+```
+
+<div class="note protip">
+<p>Typ in Visual Studio <code>prop</code> en druk twee keer op <em>tab</em>. Typ het type, druk op <em>tab</em>, typ de naam en druk op <em>enter</em>.</p>
+</div>
+
+<div class="header2" markdown = "1">## 8. Berekende properties
+</div>
+
+Een **berekende property** bewaart niets. Ze berekent haar waarde telkens opnieuw uit andere gegevens.
 
 ```csharp
 public class Person
 {
-    // Properties
-    public string Name { get; set; }
     public string FirstName { get; set; }
+    public string LastName { get; set; }
     public DateTime BirthDate { get; set; }
 
-    // De functie Print()
+    public string FullName => FirstName + " " + LastName;
+
     public void Print()
     {
-        Console.WriteLine("Name: {0} {1}", FirstName, Name);
+        Console.WriteLine("Name: {0}", FullName);
         Console.WriteLine("BirthDate: {0}", BirthDate.ToString("dd/MM/yyyy"));
     }
 }
 ```
-<div class="note protip">
-<p>Stijlafspraken voor een class. Let op de positie van hoofdletters en het opvangen van spaties.</p>
-<ul style="color: white">
-<li>De naam van de class start met een hoofdletter. Gebruik PascalCase voor het opvangen van spaties. bv. Person / OnlineBestelling</li>
-<li>De naam van de class staat in het enkelvoud. bv. Person en niet Persons</li>
-<li>De naam van een object start met een kleine letter. Gebruik CamelCase voor het opvangen van spaties. bv. person / eersteSpeler / mijnBoek</li>
-<li>De naam van een property start met een hoofdletter. Gebruik PascalCase voor het opvangen van spaties. bv. FirstName</li>
-<li>De naam van een method (functie) start met een hoofdletter. Gebruik PascalCase voor het opvangen van een spatie. bv. BepaalPrijs()</li>
-<li>De naam van een locale variabele start met een kleine letter. Gebruik camelCase voor het opvangen van een spatie. bv. prijsZonderBtw</li>
-</ul> 
-</div>
-<div class="note waarschuwing">
-<p>Later zal je leren dat GUI (GUI=Graphical User Interface) functies, zoals deze Print()-functie, niet bij de class zelf horen. De GUI en de rest van je programma moeten steeds gescheiden worden. Maar omdat we nu enkel met de console werken, en om de oefeningen eenvoudig te houden, maken we hier voorlopig een uitzondering.</p>
-</div>
-
-
-<div class="header2" markdown = "1">## Een class gebruiken
-</div>
-
-Eens je de code voor de class geschreven hebt, kan je deze gebruiken. Je kan objecten van de class maken en hierop de functies van de class toepassen.
-
-### Een object van een class maken
-
-Wanneer je een class maakt, dan vertel je de compiler hoe een object eruit ziet. Je maakt eigenlijk een definitie, of een blueprint, die je niet letterlijk in je code zal gebruiken. Om de class te gebruiken zal je een _instance_, of een `object`, moeten maken van de class. 
-
-Van de class `Person` maken we op dezelfde manier een object:
 
 ```csharp
-Person persoon = new Person();  
+Person person1 = new Person();
+person1.FirstName = "Steve";
+person1.LastName = "Jobs";
+person1.BirthDate = new DateTime(1955, 2, 24);
+person1.Print();
 ```
-In dit voorbeeld is Person het gegevenstype (de class) en persoon de naam van het object dat gemaakt wordt. Het object persoon heeft een Name, een FirstName en een BirthDate. De functie Print() kan op het object toegepast worden.
 
-Je kan op allerlei plaatsen in je programma op deze manier objecten maken: in andere classes en in de functie Main().
-
-### Een object initialiseren
-
-Eens we een object hebben, kunnen we de properties van dat object aanpassen. Hieronder vind je een voorbeeld van een functie Main die gebruik maakt van de class Person die in de voorbeelden hierboven uitgewerkt werd.
-In de Main-functie gebeurt het volgende:
-* Er worden twee objecten van de class Person gemaakt. Deze objecten hebben de namen person1 en person2. Beide objecten hebben een eigen Name, een eigen FirstName en een eigen BirthDate.
-* Beide objecten worden afzonderlijk geïnitialiseerd. Dit gebeurt door van elk object elke property apart een waarde te geven. De properties van een object kan je aanspreken met de syntax `objectNaam.propertyNaam`. We merken hierbij dadelijk op dat je in volgende voorbeelden zal zien dat je deze manier van initialiseren zal vervangen door een initialisatie d.m.v. een functie.
-* Beide objecten worden op het scherm getoond door op elk object de functie Print() toe te passen. Let op de syntax, je past een functie als volgt op een object toe: `objectNaam.FunctieNaam()`.
+Heb je meer dan één regel nodig, dan schrijf je een `get`-blok met `return`:
 
 ```csharp
-public class Program
+public class Rectangle
 {
-    static void Main(string[] args)
+    public double Width { get; set; }
+    public double Height { get; set; }
+
+    public double Area => Width * Height;
+
+    public double Perimeter
     {
-        //Maken van de objecten person1 en person2
-        Person person1 = new Person();
-        Person person2 = new Person();
-
-        //Initialisatie object person1
-        person1.FirstName = "Steve";
-        person1.Name = "Jobs";
-        person1.BirthDate = new DateTime(1955, 02, 24);
-
-        //Initialisatie object person2
-        person2.FirstName = "Bill";
-        person2.Name = "Gates";
-        person2.BirthDate = new DateTime(1955, 10, 28);
-
-        //De objecten person1 en person2 op het scherm tonen d.m.v. 
-        //de functie Print() van de class Person
-        person1.Print();
-        person2.Print();
-
-        Console.ReadKey();
+        get
+        {
+            double sum = Width + Height;
+            return 2 * sum;
+        }
     }
 }
-
 ```
 
+<div class="note waarschuwing">
+<p>Later leer je dat functies die iets op het scherm tonen, zoals <code>Print()</code>, niet in de class zelf horen. Omdat we nu enkel met de console werken, maken we voorlopig een uitzondering.</p>
+</div>
+
 <div class="note oefening">
-<p>Open het project <a href="https://github.com/sma-it/oefening-classes-1" target="_blank">oefening-classes-1</a> via github en maak oefening 1a en 1b.</p>
+<p>Open het project <a href="https://github.com/sma-it/oefening-classes-1" target="_blank">oefening-classes-1</a> via GitHub en maak oefening 1a en 1b.</p>
 </div>
 
-
-<div class="header2" markdown = "1">## Een tweede voorbeeld: class Point
+<div class="header2" markdown = "1">## 9. Een groter voorbeeld: class Point
 </div>
 
-Je leert natuurlijk pas goed met classes werken wanneer je er vaak mee in aanraking komt. Het vorige voorbeeld was zeer concreet: je weet wat een persoon is en je kan er je wel wat eigenschappen bij voorstellen. Maar zo eenvoudig is het niet altijd. Dikwijls representeert een class iets wat meer abstract is. Zo bevat C# classes die een internetverbinding voorstellen, een databaseverbinding, enzovoort.
-
-In dit deel zie je een uitgewerkt voorbeeld van een class voor het werken met posities in 2D. De class heeft enkele properties, maar vooral veel functies die het werken met posities eenvoudiger maken. Geef zeker aandacht aan de verschillende manieren waarop functies met argumenten en resultaten kunnen werken.
+Een class stelt niet altijd iets tastbaars voor. `Point` is een positie in 2D. Let op de verschillende manieren waarop functies met parameters en resultaten werken. Functies met dezelfde naam maar andere parameters heet **overloading**.
 
 ```csharp
 public class Point
 {
-    //Properties
     public float X { get; set; }
     public float Y { get; set; }
 
-    //Functies
-
-    //De functie Zero() initialiseert de properties X en Y beiden op 0f.
+    // X en Y op 0 zetten
     public void Zero()
     {
         X = Y = 0f;
     }
 
-    /* Begin Set-functies: */
-    
-    // Set versie 1: 
-    // X en Y krijgen dezelfde waarde via het argument value.
+    // Set: één waarde, twee waarden of een ander punt
     public void Set(float value)
     {
         X = Y = value;
     }
 
-    // Set versie 2:
-    // X en Y krijgen elk een verschillende waarde. 
-    // X krijgt de waarde van x en Y krijgt de waarde van y.
     public void Set(float x, float y)
     {
         X = x;
         Y = y;
     }
 
-    // Set versie 3:
-    // Je kan als argument ook een object van de class
-    // zelf gebruiken. Zo kan je 
-    // een bestaand object kopiëren in een ander object.
-    // X wordt geïnitialiseerd op de X-property van het 
-    // object other dat als functieargument
-    // meegegeven wordt. Y wordt geïnitialiseerd op de 
-    // Y-property van het object other.
     public void Set(Point other)
     {
         X = other.X;
         Y = other.Y;
     }
 
-    /* Einde Set-functies. */
-
-    /* Hieronder vind je andere functies die tot de class behoren.
-     * Zo zijn er functies die de properties wijzigen en functies 
-     * die andere functionaliteiten hebben.
-     */
-
-    // -> Functies die de properties wijzigen.
-
-    // Bij de properties X en Y wordt telkens dezelfde waarde geteld, 
-    // nl. het functieargument value.
+    // Add: dezelfde drie vormen
     public void Add(float value)
     {
         X += value;
         Y += value;
     }
 
-    // Bij de properties X en Y worden respectievelijk functieargument x 
-    // en functieargument y opgeteld.
     public void Add(float x, float y)
     {
-        X += x; 
+        X += x;
         Y += y;
     }
 
-    // Bij de properties X en Y worden respectievelijk de X-property 
-    // en de Y-property van het object dat als functieargument meegegeven 
-    // wordt, opgeteld.
     public void Add(Point other)
     {
-        X += other.X; 
+        X += other.X;
         Y += other.Y;
     }
 
-    // Functie die het gemiddelde van de X en Y-coördinaat berekent.
+    // Geeft een getal terug
     public float Average()
     {
         return (X + Y) / 2F;
     }
 
-    // Deze functie heeft de class Point als functieresultaat. In de 
-    // functie wordt een nieuw tijdelijk punt gemaakt dat dan als 
-    // functieresultaat van de functie gebruikt wordt. Dit nieuwe punt 
-    // heeft de omgekeerde coördinaten van het punt waarop de functie 
-    // toegepast wordt.
+    // Geeft een nieuw punt terug met omgekeerde coördinaten
     public Point Reversed()
     {
-        // Het nieuwe tijdelijke Point-object wordt gemaakt.
-        Point result = new Point(); 
-
-        // Initialisatie van result.
-        result.X = Y; 
+        Point result = new Point();
+        result.X = Y;
         result.Y = X;
-
-        // Result wordt als resultaat teruggestuurd.
         return result;
     }
 
-    // Deze functie berekent de afstand tussen 2 punten. 
-    // De functie wordt toegepast op het ene punt en het tweede punt 
-    // wordt als argument meegegeven.
-    // De afstand tussen 2 punten wordt berekend met de volgende 
-    // wiskunde bewerking:
-    // afstand = vierkantswortel(((x2-x1)^2 + (y2-y1)^2))
+    // Afstand tot een ander punt: √((x2-x1)² + (y2-y1)²)
     public double Distance(Point other)
     {
-        return Math.Sqrt(Math.Pow((other.X - X), 2) + Math.Pow((other.Y - Y), 2));
+        return Math.Sqrt(Math.Pow(other.X - X, 2) + Math.Pow(other.Y - Y, 2));
     }
 }
 ```
-In Main kunnen we deze class bijvoorbeeld als volgt gebruiken:
 
 ```csharp
-public class Program
-{
-    static void Main(string[] args)
-    {
-        //Maken van de objecten point1, point2, point3 en point4
-        Point point1 = new Point();
-        Point point2 = new Point();
-        Point point3 = new Point();
-        Point point4 = new Point();
+Point point1 = new Point();
+Point point2 = new Point();
+Point point3 = new Point();
 
-        //Initialisatie object point1 d.m.v. Set-functie met 1 argument
-        point1.Set(3);
+point1.Set(3);                        // (3, 3)
+point2.Set(10, 16);                   // (10, 16)
+point3.Set(point1);                   // kopie van point1
+Point point4 = point2.Reversed();     // (16, 10)
 
-        //Initialisatie object point2 d.m.v. Set-functie met 2 argumenten
-        point2.Set(10,16);
-
-        //Initialisatie van object point3 d.m.v. Set-functie met een 
-        //Point-argument.
-        //We kopiëren hier point1 in point3.
-        point3.Set(point1);
-
-        //Initialisatie van object point4 d.m.v. Set-functie die een 
-        //Point-object als returnwaarde geeft.
-        point4=point2.Reversed();
-
-        //Bepalen van de afstand tussen point1 en point2.
-        //De functie wordt toegepast op point1 en heeft point2 als 
-        //argument. Het argument other van de functie krijgt dus
-        //point2 als inhoud. X en Y in de functie zijn de 
-        //coördinaten van point1.
-        double afstand = point1.Distance(point2);
-        Console.WriteLine("De afstand is: {0} ", afstand);
-
-        Console.ReadKey();
-    }
-}
-
+double afstand = point1.Distance(point2);
+Console.WriteLine("De afstand is: {0}", afstand);
 ```
+
+<div class="header2" markdown = "1">## 10. Stijlafspraken
+</div>
+
+<div class="note protip">
+<p>Let op de hoofdletters en op hoe je spaties opvangt.</p>
+<ul style="color: white">
+<li><strong>Class:</strong> PascalCase en enkelvoud. bv. Person, OnlineBestelling (niet Persons)</li>
+<li><strong>Object:</strong> camelCase. bv. person, eersteSpeler, mijnBoek</li>
+<li><strong>Private field:</strong> underscore en camelCase. bv. _levens, _aantalPunten</li>
+<li><strong>Public field:</strong> PascalCase. bv. Levens (gebruik liever een property)</li>
+<li><strong>Property:</strong> PascalCase. bv. FirstName</li>
+<li><strong>Method (functie):</strong> PascalCase. bv. BepaalPrijs()</li>
+<li><strong>Lokale variabele en parameter:</strong> camelCase. bv. prijsZonderBtw</li>
+</ul>
+</div>
+
+<div class="header2" markdown = "1">## 11. Wat gebruik je wanneer?
+</div>
+
+| Je wil...                                 | Gebruik |
+|-------------------------------------------|---------|
+| een gegeven dat alleen de class gebruikt  | een private field |
+| een gegeven dat je van buitenaf kan lezen | een property |
+| een eenvoudige waarde uit andere gegevens | een berekende property |
+| iets **doen** (een actie)                 | een functie |
+
+Kies ook een functie als een berekening iets aanpast, veel werk doet (bijvoorbeeld een array maken) of andere functies van de class nodig heeft.
+
+<div class="header2" markdown = "1">## Test jezelf
+</div>
+
+1. Wat is het verschil tussen een class en een object?
+2. Wat is het verschil tussen een field en een property?
+3. Waarom maken we fields meestal `private`?
+4. Wat is `value` in een `set`?
+5. Wat is het verschil tussen `{ get; }` en `{ get; private set; }`?
+6. Waarom is `Area` een berekende property en `NeemSchade` een functie?
+
 <div class="note oefening">
 <p>Maak volgende oefeningen:</p>
 <ul style="color: white">
 <li>Maak de BookWidget `01 Oefening classes` die je op Smartschool vindt.</li>
 <li>Open het project <a href="https://github.com/sma-it/oefening-classes-1" target="_blank">oefening-classes-1</a> en maak de overige oefeningen.</li>
+<li>Maak de taak over classes en properties die je op Smartschool vindt.</li>
 </ul>
 </div>
 
